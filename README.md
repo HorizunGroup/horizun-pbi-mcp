@@ -6,43 +6,53 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **Build and fix Power BI reports by describing what you want.**
-Ask in plain language; the server runs the DAX, edits the model, writes the
-report pages — and checks its own work afterwards.
-
-### No licence, no API key, no paid plan
-
-It runs as a **local process on your own Windows machine**, so the free apps are
-enough: install it in **ChatGPT Desktop** or **Claude Desktop** on their free
-tiers and start asking. No OpenAI or Anthropic API key, no subscription, no
-server of ours in the middle — and Power BI Desktop is free as well. One click
-installs it and it prepares its own runtime: no Python, no JSON to edit.
+An MCP server that lets an AI assistant work on your Power BI Desktop models and
+`.pbip` projects: it runs read-only DAX, edits measures, tables and
+relationships, writes report pages, and re-reads every change to check it landed.
+It runs on your own Windows machine; there is no server of ours in the middle.
 
 ![How it works](https://raw.githubusercontent.com/HorizunGroup/horizun-pbi-mcp/main/docs/assets/como-funciona.png)
 
-**v2.2.1** · 140 tools · Windows · ChatGPT Desktop Free · Claude Desktop Free · Claude Code · Codex
+**v2.2.1** · 140 tools · Windows · ChatGPT Desktop · Claude Desktop (free tiers work) · Claude Code · Codex
 
-New to the project? Start with [what this Power BI MCP is, when to use it, and
-what it deliberately does not do](docs/POWER_BI_MCP.md).
+New to the project? Start with [what it is, when to use it, and what it does
+not do](docs/POWER_BI_MCP.md).
+
+## Requirements
+
+- Windows 10 or 11.
+- Power BI Desktop (free; this project does not install it). Without it the
+  `.pbip` tools still work, but live DAX, refresh, capture and render checks do not.
+- One MCP client: ChatGPT Desktop or Claude Desktop (free tiers),
+  Claude Code or Codex. No OpenAI or Anthropic API key and no paid plan.
+- Python 3.10 or newer. The ChatGPT one-paste installer and the Claude Desktop
+  `.mcpb` provide it; for the Claude Code and Codex plugins install it first
+  (`winget install -e --id Python.Python.3.12 --scope user`).
 
 ## Install
 
-No repository clone, manual DLL download or `.mcp.json` editing is required.
-Pick the line that matches you.
+No repository clone, DLL download or JSON editing is required.
 
-### ChatGPT Desktop Free
+1. Install the plugin with the line for your client below (Claude Code and
+   Codex need Python first).
+2. Restart the client. The first start sets up the runtime (a few minutes, no
+   admin rights). Ask *"Is the Power BI MCP ready?"*: the assistant
+   calls `pbi_install_status`. When it says `ready`, restart once more.
+3. Confirm the 140 `pbi_*` tools appear, then try the first minute below.
+
+### ChatGPT Desktop
 
 Run the verified one-paste installer from [`docs/INSTALL.md`](docs/INSTALL.md),
 restart ChatGPT Desktop, then open **Plugins → Personal** and install
 **Horizun PBI MCP**. No OpenAI API key is required.
 
-### Claude Desktop Free
+### Claude Desktop
 
 Download the `.mcpb` from the
 [latest release](https://github.com/HorizunGroup/horizun-pbi-mcp/releases/latest)
-and double-click it. Claude Desktop supplies the bootstrap runtime; no Claude
-Code install or JSON editing is required. It will say the extension is **not
-verified by Anthropic** — what it says about anything installed outside its own
-directory — and let you continue.
+and double-click it. It will say
+the extension is **not verified by Anthropic**, as it does for any extension
+installed outside its directory, and let you continue.
 
 ### Claude Code
 
@@ -60,83 +70,74 @@ codex plugin marketplace add HorizunGroup/horizun-pbi-mcp
 Then open `/plugins`, pick the **Horizun** marketplace and install
 `horizun-pbi-mcp`.
 
-### Desktop or Code?
-
-Same server, same 140 tools, same local runtime — install both and they share
-it. Pick by what you are doing: **Claude Desktop** to *use* Power BI, in chat,
-one click, free tier. **Claude Code** to *build* — it adds the terminal, git
-and your repo, and loads tool schemas on demand instead of all at once.
-
-On a new PC, the [verified one-paste installer](docs/INSTALL.md) prepares the
-prerequisites without administrator rights. First setup takes a few minutes:
-run `pbi_install_status` until `ready`, restart once, and confirm the 140 `pbi_*` tools appear.
-
 ## Your first minute
 
 1. Open Power BI Desktop with any report.
 2. Ask: *"List the Power BI models that are open and connect to the first one."*
-3. Ask: *"Run a read-only DAX query that returns revenue by month for this year."*
+3. Ask: *"Run a read-only DAX query that counts the rows in each table."*
 
-If step 2 answers, everything works.
+If step 2 lists your model, the connection works.
 
 ## Things worth asking for
 
-```text
-Audit this PBIP project and explain the highest-risk issues before changing anything.
-```
-
-```text
-This measure returns blank for December. Find out why.
-```
-
-```text
-Create a report page from this specification, validate it, and show me the layout.
-```
-
-```text
-Document every measure in the model and export it to Excel.
-```
+- *Create a year-over-year sales growth measure, format it as a percentage and validate it.*
+- *Audit this PBIP project and explain the highest-risk issues before changing anything.*
+- *This measure returns blank for December. Find out why.*
+- *Build a page with KPI cards, a monthly trend and a table by region, then check the layout.*
+- *Visuals broke after a column rename. Find them and propose a mapping to fix them.*
+- *Convert this .pbix to a .pbip project and validate the result.*
+- *Document every measure in the model and export it to Excel.*
 
 ## What it provides
 
 | Area | Capabilities |
 |---|---|
 | Live model | Discover Desktop sessions, run DAX, inspect metadata, refresh, and manage measures through TOM |
-| Semantic model | Read and edit TMDL tables, columns, measures, relationships, roles and calculation groups |
+| Semantic model | Read and edit TMDL tables, columns, measures, relationships and calculation groups; list roles |
 | Report authoring | Create pages and visuals, clone templates, arrange layouts, apply themes, bookmarks and interactions |
 | Conversion | Convert `.pbix` to `.pbip`, migrate supported structures and validate the result |
 | Quality | Audit models and reports, document schemas, detect broken references and normalize report structures |
-| Delivery | Export verified PDF, Word, Excel and PowerPoint artifacts; ingest SharePoint data read-only |
+| Delivery | Export verified PDF, Excel and HTML artifacts; ingest SharePoint data read-only |
 
 See the [tool catalog](docs/TOOL_CATALOG.md) for all 140 tools and their risk
 classifications.
 
-## Why it is safe to point at real work
+## Security and privacy
 
-- Local-first: Power BI Desktop communication stays on `localhost`.
-- No telemetry, and the MCP server needs no account.
-- Project writes stay inside the active project directory.
-- Every project write makes a backup and is re-read to confirm it landed.
-- Destructive tools require `confirm=true`.
-- JSON writes are atomic; invalid JSON is never written over good JSON.
-- Downloaded runtime components are version-pinned and SHA-256 verified.
-- Logs go to stderr or files, so stdout stays a clean JSON-RPC channel.
+**Runs locally.** The server is a process on your PC, under your Windows user.
+It talks to Power BI Desktop's engine on `localhost` and needs no account.
+There is no telemetry: its logs go to stderr or local files, with DAX,
+expressions and row data reduced to their size and secrets masked.
 
-Full guarantees and failure behavior: [security model](docs/SECURITY.md) and
-[recovery guide](docs/RECOVERY.md). Report vulnerabilities privately as described
-in [SECURITY.md](SECURITY.md).
+**What leaves the PC.**
+- During setup or repair: the installer from this repository's GitHub release,
+  Python packages from PyPI against a hash-locked requirements file, the
+  Microsoft Analysis Services DLLs from NuGet and the PBIR JSON schemas from
+  Microsoft. Each of these is pinned by version and checked by SHA-256 before
+  use. If Python, Git or Node.js are missing, the installer gets them with
+  winget, which applies its own checks.
+- At run time, only the two optional SharePoint tools reach the network: Microsoft
+  Graph and the Microsoft Entra sign-in endpoint. They download files; they never
+  upload your content. A refresh makes Power BI Desktop itself query the report's
+  data sources, as it does when you click Refresh.
+- Whatever a tool returns goes to the AI client you connected, and from there to
+  its model provider under that client's terms.
 
-## Requirements
+**What it may change.**
+- Project files only inside the active project directory. Backups, recovery
+  journals, exports and logs go to the server's own data folder
+  (`%LOCALAPPDATA%\horizun-pbi-mcp` when installed).
+- Every project write is backed up first and re-read afterwards. Project files
+  are not written while Power BI Desktop may have the project open.
+- Destructive tools require `confirm=true`. DAX runs read-only; anything the
+  classifier does not recognize is refused.
 
-- Windows 10 or 11.
-- Python 3.10 or newer.
-- Power BI Desktop — only for the live layer (DAX, refresh, capture, render checks).
-- A `.pbip` project with PBIR enabled, for report-file authoring.
-- Node.js 20+ only for the optional Microsoft PBIR validator.
+**Credentials.** None are stored or passed as tool parameters. The SharePoint
+tools read their app credentials from environment variables, and a generated
+Power Query with a credential embedded in it is refused.
 
-Claude Code, Codex and Power BI Desktop are external programs; this project does
-not install them. Without Desktop the `.pbip` tools still work — the live tools
-do not.
+Details: [security model](docs/SECURITY.md) and [recovery guide](docs/RECOVERY.md).
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## Known limits
 
@@ -147,6 +148,15 @@ do not.
 - The server does not publish to or refresh the Power BI Service.
 - Three PBIR schemas referenced by Power BI are not published by Microsoft;
   affected writes fail closed instead of guessing.
+- Report-file authoring needs a `.pbip` project with PBIR enabled. Node.js 20+
+  is only needed for the optional Microsoft PBIR validator.
+
+## Small local models
+
+For Ollama models such as Qwen 3 4B/8B, set `HORIZUN_PBI_MCP_PROFILE=local` in the
+MCP server's environment and restart. You get 22 core tools with short replies;
+`pbi_find_tool` still finds the rest; set the profile to `full` and restart to
+use them. Details: [local profile](docs/TOOL_CATALOG.md#local-profile).
 
 ## Documentation
 
@@ -173,35 +183,22 @@ python scripts/fetch_pbir_schemas.py
 python scripts/doctor.py
 ```
 
-Before opening a pull request:
-
-```powershell
-python -m pytest -q
-python scripts/doctor.py
-python -m tests.contract_utils
-```
-
-The MCP contract is frozen and checked against `tests/golden/tools_v1.json`.
-Real `.pbix`, `.pbip`, credentials, DLLs, outputs and backups are never
-committed. See [AGENTS.md](AGENTS.md) for the repository invariants.
-
-## Small local models
-
-For Ollama models such as Qwen 3 4B/8B, set the **MCP server process** environment in your MCP-capable client (not the Ollama model parameters), then restart the server/client:
-```json
-{"env": {"HORIZUN_PBI_MCP_PROFILE": "local"}}
-```
-For a shell launch: `$env:HORIZUN_PBI_MCP_PROFILE="local"; horizun-pbi-mcp` (PowerShell). The profile exposes 22 tools for start/health → create/open → import → Power Query → inspect → relationships → measures, calculated tables and columns → pages → validate → open/refresh/close Desktop → DAX, with short schemas and compact replies; `tools/list` is tested below 5,000 estimated tokens (JSON characters / 4).
-`pbi_create_relationship` connects existing columns with Desktop closed; defaults are many-to-one, one-direction filtering and `overwrite=false`. See the [local tool list](docs/TOOL_CATALOG.md#local-profile).
-Use `source="pbip"` and `mode="pbip"` while editing with Desktop closed. Open Desktop and refresh with `confirm=true` before querying data.
-`pbi_find_tool(query="gráfico")` searches the entire catalog in Spanish/English, including hidden tools, and reports availability. Set `HORIZUN_PBI_MCP_PROFILE=full` or remove the variable and restart to access them; calls to hidden tools are rejected in `local`.
-Compact replies mark omitted content in `_compact`; filter tables/DAX or switch to full for more detail. Errors, warnings, validation coverage and recovery journal paths remain available; there is no hard response-size cap on diagnostics. With no variable, existing tools retain their descriptions, parameters and full replies; discovery is the only addition.
+Before opening a pull request, run `python -m pytest -q`, `python scripts/doctor.py`
+and `python -m tests.contract_utils`. The MCP contract is frozen and checked
+against `tests/golden/tools_v1.json`. Real `.pbix`, `.pbip`, credentials, DLLs,
+outputs and backups are never committed. See [AGENTS.md](AGENTS.md) for the
+repository invariants.
 
 ## Learn to direct it
 
-Horizun Hub teaches, in Spanish, how to direct AI agents in real construction and design work — and how to review what they deliver before you sign it. The course for this MCP is [Opera agentes en Power BI](https://horizunhub.com/academia/power-bi-con-ia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp): short classes on real construction work, with a verifiable certificate.
+Horizun Hub runs a Spanish-language course on using this MCP: [Opera agentes en Power BI](https://horizunhub.com/academia/power-bi-con-ia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp), with a verifiable certificate.
 
 New to agents? Level 1 of [Opera agentes de IA desde cero](https://horizunhub.com/academia/agentes-ia-desde-cero/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) is free with an account.
+
+## Editions
+
+This repository is the Community edition, free under Apache 2.0. A Pro edition
+is available through Horizun Suite at [horizunhub.com](https://horizunhub.com).
 
 ## License
 
@@ -209,10 +206,7 @@ Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## MCP Registry
 
-This package is the one published under the server name below. The registry
-reads this line from the README of the **PyPI package** to confirm that whoever
-publishes the metadata also owns the package, so it has to live here rather
-than in `.mcp/server.json` alone.
+Registry name:
 
 ```
 mcp-name: io.github.HorizunGroup/horizun-pbi-mcp
