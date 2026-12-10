@@ -69,7 +69,11 @@ def test_codex_documenta_el_navegador_oficial_de_plugins():
 #: distribucion-. El presupuesto es un sustituto de "va arriba"; lo que fija de
 #: verdad el orden son las dos comparaciones de indice de abajo, y esas no se
 #: tocan. Se ensancha el sustituto, no la regla.
-PORTADA = 4000
+#:
+#: Pasó de 4000 a 4600 con la insignia y la sección de Glama, que exige la
+#: lista awesome-mcp-servers: `## What it provides` quedó en 4352. Ya caía en
+#: 3952, a 48 caracteres del límite.
+PORTADA = 4600
 
 
 def test_el_readme_abre_con_la_ruta_corta_para_codex_y_claude():
