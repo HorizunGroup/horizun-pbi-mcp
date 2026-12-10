@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/horizun-pbi-mcp?cacheSeconds=3600)](https://pypi.org/project/horizun-pbi-mcp/)
 [![Python](https://img.shields.io/pypi/pyversions/horizun-pbi-mcp?cacheSeconds=3600)](https://pypi.org/project/horizun-pbi-mcp/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![HorizunGroup/horizun-pbi-mcp MCP server](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp)
 
 **Build and fix Power BI reports by describing what you want.**
 An MCP server that lets an AI assistant work on your Power BI Desktop models and
@@ -17,6 +18,12 @@ It runs on your own Windows machine; there is no server of ours in the middle.
 
 New to the project? Start with [what it is, when to use it, and what it does
 not do](docs/POWER_BI_MCP.md).
+
+## Try it on Glama
+
+The [Glama listing](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp)
+shows the server's tools and its quality score, and lets you try it in
+[MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Requirements
 
