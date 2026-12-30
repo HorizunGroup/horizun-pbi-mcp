@@ -115,3 +115,20 @@ Never `latest`, never `npx -y`, never download during a normal operation. Fail c
 - Code comments: **why**, not what. If the code says what it does, the comment is redundant.
 - Names and messages in Spanish, like the rest of the repository.
 - Error messages say **what happened, where, and what to do**. They never include values from the user's report nor personal paths.
+
+## Set up a development checkout
+
+```powershell
+git clone https://github.com/HorizunGroup/horizun-pbi-mcp.git
+cd horizun-pbi-mcp
+python -m pip install -e .
+python scripts/fetch_libs.py
+python scripts/fetch_pbir_schemas.py
+python scripts/doctor.py
+```
+
+Before opening a pull request, run `python -m pytest -q`, `python scripts/doctor.py`
+and `python -m tests.contract_utils`. The MCP contract is frozen and checked
+against `tests/golden/tools_v1.json`. Real `.pbix`, `.pbip`, credentials, DLLs,
+outputs and backups are never committed. See [AGENTS.md](AGENTS.md) for the
+repository invariants.
