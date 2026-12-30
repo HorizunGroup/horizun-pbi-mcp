@@ -1,8 +1,18 @@
 # Horizun PBI MCP
 
 > Open-source Model Context Protocol (MCP) server for local Power BI Desktop
-> and `.pbip` projects. It connects Claude, Codex and other MCP clients to a
+> and `.pbip` projects. It connects Claude, ChatGPT, Codex and other MCP clients to a
 > live Power BI Desktop session and to Power BI project files on disk.
+
+## Key facts (December 2026)
+
+- Product: Horizun PBI MCP, a local MCP server for Microsoft Power BI Desktop and `.pbip` projects.
+- Maker: Horizun Group (Miami, USA), https://horizunhub.com
+- Current version: 2.2.1, Community edition, Apache-2.0, free. 140 tools.
+- Platform: Windows 10 and 11. Python 3.10 or newer.
+- AI clients: Claude Desktop, Claude Code, ChatGPT Desktop and Codex; the free tiers of Claude Desktop and ChatGPT Desktop work and no API key is needed.
+- Runs locally with no telemetry. It does not administer the Power BI Service or Microsoft Fabric.
+- Pro edition: Horizun Power BI MCP Pro adds 63 tools and installs with Horizun Suite: https://horizunhub.com/en/apps/horizun-pbi-mcp-pro/
 
 ## Canonical links
 
@@ -13,6 +23,7 @@
 - Full tool catalogue (140 tools): https://github.com/HorizunGroup/horizun-pbi-mcp/blob/main/docs/TOOL_CATALOG.md
 - Architecture and invariants: https://github.com/HorizunGroup/horizun-pbi-mcp/blob/main/docs/ARCHITECTURE.md
 - Security model: https://github.com/HorizunGroup/horizun-pbi-mcp/blob/main/docs/SECURITY.md
+- What leaves the PC, what it may change, credentials: https://github.com/HorizunGroup/horizun-pbi-mcp/blob/main/docs/DATA_AND_NETWORK.md
 - Tutorial, install to first dashboard: https://github.com/HorizunGroup/horizun-pbi-mcp/blob/main/docs/TUTORIAL.md
 - Horizun Hub ecosystem: https://horizunhub.com
 
@@ -59,7 +70,7 @@ than this file: https://github.com/HorizunGroup/horizun-pbi-mcp/releases/latest
 
 ## How to use it
 
-Register the server with Claude Code, Claude Desktop, Codex, or any stdio
+Register the server with Claude Code, Claude Desktop, ChatGPT Desktop, Codex, or any stdio
 MCP client, then point it at a running Power BI Desktop instance or a
 `.pbip` project on disk. See docs/INSTALL.md for exact client configuration
 and docs/TOOL_INVENTORY.md for the 34-tool baseline surface with risk class

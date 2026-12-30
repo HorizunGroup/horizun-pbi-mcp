@@ -1,67 +1,41 @@
-# Horizun PBI MCP
+# Horizun PBI MCP: an MCP server that lets an AI agent build and fix Power BI reports
 
-[![CI](https://github.com/HorizunGroup/horizun-pbi-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HorizunGroup/horizun-pbi-mcp/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/horizun-pbi-mcp?cacheSeconds=3600)](https://pypi.org/project/horizun-pbi-mcp/)
-[![Python](https://img.shields.io/pypi/pyversions/horizun-pbi-mcp?cacheSeconds=3600)](https://pypi.org/project/horizun-pbi-mcp/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![HorizunGroup/horizun-pbi-mcp MCP server](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp)
+**Horizun PBI MCP** is an open-source Model Context Protocol (MCP) server for **Microsoft Power BI Desktop** and `.pbip` projects. It lets an AI agent in Claude, ChatGPT or Codex run DAX, edit the semantic model, write report pages and audit a report on your own Windows PC, and it re-reads every change to check it landed. Made by Horizun Group (Miami, USA). Free under Apache-2.0.
 
-**Build and fix Power BI reports by describing what you want.**
-An MCP server that lets an AI assistant work on your Power BI Desktop models and
-`.pbip` projects: it runs read-only DAX, edits measures, tables and
-relationships, writes report pages, and re-reads every change to check it landed.
-It runs on your own Windows machine; there is no server of ours in the middle.
+![Horizun PBI MCP connects Claude, ChatGPT or Codex to Power BI Desktop and to .pbip project files](https://raw.githubusercontent.com/HorizunGroup/horizun-pbi-mcp/main/docs/assets/como-funciona.png)
 
-![How it works](https://raw.githubusercontent.com/HorizunGroup/horizun-pbi-mcp/main/docs/assets/como-funciona.png)
+**v2.2.1** · 140 tools · Windows 10 and 11 · Claude Desktop, Claude Code, ChatGPT Desktop and Codex · December 2026
 
-**v2.2.1** · 140 tools · Windows · ChatGPT Desktop · Claude Desktop (free tiers work) · Claude Code · Codex
+**[Download](https://github.com/HorizunGroup/horizun-pbi-mcp/releases/latest)** · [What it is and what it does not do](docs/POWER_BI_MCP.md) · [Tutorial](docs/TUTORIAL.md) · [Pro edition](https://horizunhub.com/en/apps/horizun-pbi-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp)
 
-New to the project? Start with [what it is, when to use it, and what it does
-not do](docs/POWER_BI_MCP.md).
+## What you can ask an AI agent to do in Power BI
 
-## Try it on Glama
+- *Create a year-over-year sales growth measure, format it as a percentage and validate it.*
+- *This measure returns blank for December. Find out why.*
+- *Build a page with KPI cards, a monthly trend and a table by region, then check the layout.*
+- *Visuals broke after a column rename. Find them and propose a mapping to fix them.*
+- *Audit this PBIP project and explain the highest-risk issues before changing anything.*
+- *Convert this .pbix to a .pbip project, document every measure and export it to Excel.*
 
-The [Glama listing](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp)
-shows the server's tools and its quality score, and lets you try it in
-[MCP Inspector](https://glama.ai/mcp/inspector).
+## Install Horizun PBI MCP
 
-## Requirements
+No repository clone, DLL download or JSON editing is required. You need Windows 10 or 11, Power BI Desktop (free; this project does not install it) and one MCP client. The free tiers of ChatGPT Desktop and Claude Desktop work; no API key.
 
-- Windows 10 or 11.
-- Power BI Desktop (free; this project does not install it). Without it the
-  `.pbip` tools still work, but live DAX, refresh, capture and render checks do not.
-- One MCP client: ChatGPT Desktop or Claude Desktop (free tiers),
-  Claude Code or Codex. No OpenAI or Anthropic API key and no paid plan.
-- Python 3.10 or newer. The ChatGPT one-paste installer and the Claude Desktop
-  `.mcpb` provide it; for the Claude Code and Codex plugins install it first
-  (`winget install -e --id Python.Python.3.12 --scope user`).
-
-## Install
-
-No repository clone, DLL download or JSON editing is required.
-
-1. Install the plugin with the line for your client below (Claude Code and
-   Codex need Python first).
-2. Restart the client. The first start sets up the runtime (a few minutes, no
-   admin rights). Ask *"Is the Power BI MCP ready?"*: the assistant
-   calls `pbi_install_status`. When it says `ready`, restart once more.
-3. Confirm the 140 `pbi_*` tools appear, then try the first minute below.
-
-### ChatGPT Desktop
-
-Run the verified one-paste installer from [`docs/INSTALL.md`](docs/INSTALL.md),
-restart ChatGPT Desktop, then open **Plugins → Personal** and install
-**Horizun PBI MCP**. No OpenAI API key is required.
+1. Install the plugin for your client (below).
+2. Restart the client. The first start sets up the runtime (a few minutes, no admin rights). Ask *"Is the Power BI MCP ready?"*: the assistant calls `pbi_install_status`. When it says `ready`, restart once more.
+3. Confirm the 140 `pbi_*` tools appear, then open a report in Power BI Desktop and ask: *"List the Power BI models that are open and connect to the first one."*
 
 ### Claude Desktop
 
-Download the `.mcpb` from the
-[latest release](https://github.com/HorizunGroup/horizun-pbi-mcp/releases/latest)
-and double-click it. It will say
-the extension is **not verified by Anthropic**, as it does for any extension
-installed outside its directory, and let you continue.
+Download the `.mcpb` from the [latest release](https://github.com/HorizunGroup/horizun-pbi-mcp/releases/latest) and double-click it. Claude Desktop says it is **not verified by Anthropic**, as for any extension installed outside its directory, and lets you continue.
+
+### ChatGPT Desktop
+
+Run the verified one-paste installer from [`docs/INSTALL.md`](docs/INSTALL.md), restart ChatGPT Desktop, then open **Plugins → Personal** and install **Horizun PBI MCP**.
 
 ### Claude Code
+
+Needs Python 3.10 or newer (`winget install -e --id Python.Python.3.12 --scope user`).
 
 ```powershell
 claude plugin marketplace add HorizunGroup/horizun-pbi-mcp
@@ -70,32 +44,13 @@ claude plugin install horizun-pbi-mcp@horizun
 
 ### Codex
 
+Needs Python 3.10 or newer. Then open `/plugins`, pick the **Horizun** marketplace and install `horizun-pbi-mcp`.
+
 ```powershell
 codex plugin marketplace add HorizunGroup/horizun-pbi-mcp
 ```
 
-Then open `/plugins`, pick the **Horizun** marketplace and install
-`horizun-pbi-mcp`.
-
-## Your first minute
-
-1. Open Power BI Desktop with any report.
-2. Ask: *"List the Power BI models that are open and connect to the first one."*
-3. Ask: *"Run a read-only DAX query that counts the rows in each table."*
-
-If step 2 lists your model, the connection works.
-
-## Things worth asking for
-
-- *Create a year-over-year sales growth measure, format it as a percentage and validate it.*
-- *Audit this PBIP project and explain the highest-risk issues before changing anything.*
-- *This measure returns blank for December. Find out why.*
-- *Build a page with KPI cards, a monthly trend and a table by region, then check the layout.*
-- *Visuals broke after a column rename. Find them and propose a mapping to fix them.*
-- *Convert this .pbix to a .pbip project and validate the result.*
-- *Document every measure in the model and export it to Excel.*
-
-## What it provides
+## What it provides: 140 Power BI tools by area
 
 | Area | Capabilities |
 |---|---|
@@ -106,114 +61,102 @@ If step 2 lists your model, the connection works.
 | Quality | Audit models and reports, document schemas, detect broken references and normalize report structures |
 | Delivery | Export verified PDF, Excel and HTML artifacts; ingest SharePoint data read-only |
 
-See the [tool catalog](docs/TOOL_CATALOG.md) for all 140 tools and their risk
-classifications.
+The [tool catalog](docs/TOOL_CATALOG.md) lists every tool with its risk classification.
+
+[![CI](https://github.com/HorizunGroup/horizun-pbi-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HorizunGroup/horizun-pbi-mcp/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/horizun-pbi-mcp?cacheSeconds=3600)](https://pypi.org/project/horizun-pbi-mcp/)
+[![Python](https://img.shields.io/pypi/pyversions/horizun-pbi-mcp?cacheSeconds=3600)](https://pypi.org/project/horizun-pbi-mcp/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![HorizunGroup/horizun-pbi-mcp MCP server](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp)
+
+## Compatibility and requirements
+
+As of December 2026:
+
+| | |
+|---|---|
+| Operating system | Windows 10 or 11 |
+| Power BI | Power BI Desktop, and `.pbip` projects with PBIR enabled. Without Desktop only the `.pbip` tools work |
+| AI clients | Claude Desktop, Claude Code, ChatGPT Desktop and Codex; other stdio MCP clients can register the server |
+| Python | 3.10 or newer. The ChatGPT installer and the Claude Desktop `.mcpb` provide it |
+| Small local models | `HORIZUN_PBI_MCP_PROFILE=local`: 22 core tools, short replies ([local profile](docs/TOOL_CATALOG.md#local-profile)) |
 
 ## Security and privacy
 
-**Runs locally.** The server is a process on your PC, under your Windows user.
-It talks to Power BI Desktop's engine on `localhost` and needs no account.
-There is no telemetry: its logs go to stderr or local files, with DAX,
-expressions and row data reduced to their size and secrets masked.
+- **It runs on your PC.** The server is a local process under your Windows user. It talks to Power BI Desktop on `localhost`, needs no account and sends no telemetry.
+- **Writes are backed up and re-read.** Files change only inside the active project folder, destructive tools require `confirm=true`, and DAX runs read-only.
+- **No stored credentials.** The two optional SharePoint tools read their app credentials from environment variables and only download.
 
-**What leaves the PC.**
-- During setup or repair: the installer from this repository's GitHub release,
-  Python packages from PyPI against a hash-locked requirements file, the
-  Microsoft Analysis Services DLLs from NuGet and the PBIR JSON schemas from
-  Microsoft. Each of these is pinned by version and checked by SHA-256 before
-  use. If Python, Git or Node.js are missing, the installer gets them with
-  winget, which applies its own checks.
-- At run time, only the two optional SharePoint tools reach the network: Microsoft
-  Graph and the Microsoft Entra sign-in endpoint. They download files; they never
-  upload your content. A refresh makes Power BI Desktop itself query the report's
-  data sources, as it does when you click Refresh.
-- Whatever a tool returns goes to the AI client you connected, and from there to
-  its model provider under that client's terms.
+Tool results go to the AI client you connected, under its terms. Every network call and folder it writes: [data and network](docs/DATA_AND_NETWORK.md) · [security model](docs/SECURITY.md) · [recovery guide](docs/RECOVERY.md).
 
-**What it may change.**
-- Project files only inside the active project directory. Backups, recovery
-  journals, exports and logs go to the server's own data folder
-  (`%LOCALAPPDATA%\horizun-pbi-mcp` when installed).
-- Every project write is backed up first and re-read afterwards. Project files
-  are not written while Power BI Desktop may have the project open.
-- Destructive tools require `confirm=true`. DAX runs read-only; anything the
-  classifier does not recognize is refused.
+## Community and Pro editions
 
-**Credentials.** None are stored or passed as tool parameters. The SharePoint
-tools read their app credentials from environment variables, and a generated
-Power Query with a credential embedded in it is refused.
+This repository is the Community edition: free, open source, Apache-2.0, with the 140 tools above. [Horizun Power BI MCP Pro](https://horizunhub.com/en/apps/horizun-pbi-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) is the paid edition: it adds 63 tools for renames that break nothing, security roles, Power Query, model size and reports with buttons and filters. It installs with [Horizun Suite](https://horizunhub.com/en/apps/horizun-suite/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) and is included in the [Horizun Pro plan](https://horizunhub.com/en/pricing/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp).
 
-Details: [security model](docs/SECURITY.md) and [recovery guide](docs/RECOVERY.md).
-Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+## Power BI next to Revit, Navisworks, Civil 3D and MS Project
 
-## Known limits
+Horizun makes one MCP server per application. They exchange files in a defined format that the agent carries from one to the next: model rows from [Horizun Revit MCP](https://github.com/HorizunGroup/horizun-revit-mcp), tasks and earned value from [Horizun MS Project MCP](https://github.com/HorizunGroup/horizun-msproject-mcp) and issues from [NavisCoord](https://horizunhub.com/en/apps/naviscoord-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) are laid out for Power BI. Which connections are tested live: [Horizun ecosystem](https://horizunhub.com/en/ecosystem/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp).
 
-- Power BI does not expose pages or visuals through its live local endpoint, so
-  those are edited in PBIR files while Desktop is safely closed.
-- `mode="both"` is disabled for dual live/disk writes: Desktop being open and a
-  PBIP project being safe to edit are mutually exclusive states.
-- The server does not publish to or refresh the Power BI Service.
-- Three PBIR schemas referenced by Power BI are not published by Microsoft;
-  affected writes fail closed instead of guessing.
-- Report-file authoring needs a `.pbip` project with PBIR enabled. Node.js 20+
-  is only needed for the optional Microsoft PBIR validator.
+## Courses
 
-## Small local models
+Horizun Academy teaches this MCP in Spanish: [Opera agentes en Power BI](https://horizunhub.com/academia/power-bi-con-ia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp), with a verifiable certificate. Free with an account: level 1 of [Opera agentes de IA desde cero](https://horizunhub.com/academia/agentes-ia-desde-cero/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp).
 
-For Ollama models such as Qwen 3 4B/8B, set `HORIZUN_PBI_MCP_PROFILE=local` in the
-MCP server's environment and restart. You get 22 core tools with short replies;
-`pbi_find_tool` still finds the rest; set the profile to `full` and restart to
-use them. Details: [local profile](docs/TOOL_CATALOG.md#local-profile).
+## FAQ
+
+### What is a Power BI MCP server?
+
+A Power BI MCP server is a program that connects an AI assistant to Power BI through the Model Context Protocol (MCP), the open standard AI clients use to call tools. With one installed, the assistant works on your model and report instead of only answering questions about DAX. Horizun PBI MCP is one, for Power BI Desktop and `.pbip` projects on Windows.
+
+### Can Claude or ChatGPT build a Power BI report?
+
+Yes, with an MCP server between them and Power BI. With Horizun PBI MCP, Claude or ChatGPT create measures, tables and relationships, write report pages with cards, charts and tables in a `.pbip` project, apply a theme and check the layout. Pages are written to PBIR files with Desktop closed, then opened to verify the render.
+
+### Can an AI write and debug DAX measures in my model?
+
+Yes. The agent reads the tables, columns and relationships of the model open in Power BI Desktop, runs read-only DAX against it, creates or edits measures and validates them. Any DAX the server's classifier does not recognize as read-only is refused.
+
+### Is Horizun PBI MCP free?
+
+Yes. The Community edition in this repository is free and open source under the Apache-2.0 licence, with 140 tools as of December 2026. It works with the free tiers of Claude Desktop and ChatGPT Desktop and needs no API key; Power BI Desktop is free too. A paid Pro edition comes with the Horizun Pro plan.
+
+### Does my Power BI data leave my computer?
+
+Nothing goes to Horizun: the server is a local process with no telemetry that talks to Power BI Desktop on `localhost`. What a tool returns, such as query results or model metadata, goes to the AI client you connected and to its model provider, under that client's terms.
+
+### Does it work with the Power BI Service or Microsoft Fabric?
+
+No. Horizun PBI MCP works with Power BI Desktop and with `.pbip` project files on your PC. It does not publish reports, run refreshes in the Power BI Service or administer Fabric workspaces. You publish from Power BI Desktop as usual.
+
+### Does it work with .pbix files?
+
+Yes. A `.pbix` open in Power BI Desktop is a live model the agent queries with DAX and edits through TOM. To edit pages and visuals, the server converts the `.pbix` to a `.pbip` project and validates the result, because Power BI only exposes pages as project files.
+
+### Who makes Horizun PBI MCP?
+
+Horizun Group, a digital engineering firm for construction based in Miami, USA, operating since 2018. It also makes MCP servers for Autodesk Revit, Navisworks, Civil 3D and Microsoft Project, all at [horizunhub.com](https://horizunhub.com/en/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp).
 
 ## Documentation
 
 | Document | Purpose |
 |---|---|
-| [Installation](docs/INSTALL.md) | Setup, repair, offline installation and MCP client registration |
-| [Tutorial](docs/TUTORIAL.md) | First connection through report authoring |
 | [Power BI MCP overview](docs/POWER_BI_MCP.md) | Use cases, boundaries, safety and first workflow |
+| [Installation](docs/INSTALL.md) | Setup, repair, offline installation and client registration |
+| [Tutorial](docs/TUTORIAL.md) | First connection through report authoring |
 | [Tool catalog](docs/TOOL_CATALOG.md) | All tools, grouped by capability and risk |
-| [Architecture](docs/ARCHITECTURE.md) | Components, boundaries and invariants |
+| [Data and network](docs/DATA_AND_NETWORK.md) | What leaves the PC, what it may change, credentials |
 | [Security](docs/SECURITY.md) | Threat model and operational guarantees |
-| [Validation](docs/VALIDATION.md) | TMDL/PBIR validation layers and known limits |
+| [Architecture](docs/ARCHITECTURE.md) | Components, boundaries and invariants |
+| [Validation](docs/VALIDATION.md) | TMDL/PBIR validation layers; Node.js 20+ only for the optional Microsoft validator |
 | [Migration guide](docs/MIGRACION_1x_A_2.0.md) | Breaking changes from 1.x to 2.0 |
-| [Contributing](CONTRIBUTING.md) | Development workflow and pull-request requirements |
+| [Contributing](CONTRIBUTING.md) | Development checkout, tests and pull-request requirements |
 
-## Development
+Try it on [Glama](https://glama.ai/mcp/servers/HorizunGroup/horizun-pbi-mcp) with [MCP Inspector](https://glama.ai/mcp/inspector). Report vulnerabilities privately: [SECURITY.md](SECURITY.md).
 
-```powershell
-git clone https://github.com/HorizunGroup/horizun-pbi-mcp.git
-cd horizun-pbi-mcp
-python -m pip install -e .
-python scripts/fetch_libs.py
-python scripts/fetch_pbir_schemas.py
-python scripts/doctor.py
-```
+## License and trademarks
 
-Before opening a pull request, run `python -m pytest -q`, `python scripts/doctor.py`
-and `python -m tests.contract_utils`. The MCP contract is frozen and checked
-against `tests/golden/tools_v1.json`. Real `.pbix`, `.pbip`, credentials, DLLs,
-outputs and backups are never committed. See [AGENTS.md](AGENTS.md) for the
-repository invariants.
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Microsoft, Power BI and Microsoft Fabric are trademarks of the Microsoft group of companies. Horizun PBI MCP is not affiliated with or endorsed by Microsoft.
 
-## Learn to direct it
-
-Horizun Hub runs a Spanish-language course on using this MCP: [Opera agentes en Power BI](https://horizunhub.com/academia/power-bi-con-ia/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp), with a verifiable certificate.
-
-New to agents? Level 1 of [Opera agentes de IA desde cero](https://horizunhub.com/academia/agentes-ia-desde-cero/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) is free with an account.
-
-## Editions
-
-This repository is the Community edition, free under Apache 2.0. A Pro edition
-is available through Horizun Suite at [horizunhub.com](https://horizunhub.com).
-
-## License
-
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
-
-## MCP Registry
-
-Registry name:
+MCP Registry name:
 
 ```
 mcp-name: io.github.HorizunGroup/horizun-pbi-mcp

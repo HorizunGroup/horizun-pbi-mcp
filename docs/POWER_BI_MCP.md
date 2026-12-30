@@ -92,3 +92,9 @@ the repository's [synthetic tutorial](TUTORIAL.md).
 - MCP Registry name: `io.github.HorizunGroup/horizun-pbi-mcp`.
 - Source and releases: <https://github.com/HorizunGroup/horizun-pbi-mcp>.
 - Tool catalogue and risk classifications: [TOOL_CATALOG.md](TOOL_CATALOG.md).
+
+## Known limits
+
+- Power BI does not expose pages or visuals through its live local endpoint, so those are edited in PBIR files while Desktop is safely closed.
+- `mode="both"` is disabled for dual live/disk writes: Desktop being open and a PBIP project being safe to edit are mutually exclusive states.
+- Three PBIR schemas are not published by Microsoft; affected writes fail closed.
