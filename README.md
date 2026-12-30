@@ -89,15 +89,9 @@ As of December 2026:
 
 Tool results go to the AI client you connected, under its terms. Every network call and folder it writes: [data and network](docs/DATA_AND_NETWORK.md) · [security model](docs/SECURITY.md) · [recovery guide](docs/RECOVERY.md).
 
-## Known limits
-
-- Power BI does not expose pages or visuals through its live local endpoint, so those are edited in PBIR files while Desktop is safely closed.
-- `mode="both"` is disabled for dual live/disk writes: Desktop being open and a PBIP project being safe to edit are mutually exclusive states.
-- Three PBIR schemas are not published by Microsoft; affected writes fail closed.
-
 ## Community and Pro editions
 
-This repository is the Community edition: free, open source, Apache-2.0, with the 140 tools above. [Horizun Power BI MCP Pro](https://horizunhub.com/en/apps/horizun-pbi-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) is the paid edition: it adds 63 tools for renames that break nothing, security roles, Power Query, model size and reports with buttons and filters. It installs with [Horizun Suite](https://horizunhub.com/en/apps/horizun-suite/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) and included in the [Horizun Pro plan](https://horizunhub.com/en/pricing/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp).
+This repository is the Community edition: free, open source, Apache-2.0, with the 140 tools above. [Horizun Power BI MCP Pro](https://horizunhub.com/en/apps/horizun-pbi-mcp-pro/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) is the paid edition: it adds 63 tools for renames that break nothing, security roles, Power Query, model size and reports with buttons and filters. It installs with [Horizun Suite](https://horizunhub.com/en/apps/horizun-suite/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp) and is included in the [Horizun Pro plan](https://horizunhub.com/en/pricing/?utm_source=github&utm_medium=readme&utm_campaign=horizun-pbi-mcp).
 
 ## Power BI next to Revit, Navisworks, Civil 3D and MS Project
 
